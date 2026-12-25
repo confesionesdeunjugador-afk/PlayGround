@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>EN EL AIRE — ASSIDO Radio</title>
+  <style>
+    :root{--ink:#172234;--paper:#f3eddf;--red:#cb4a3d;--blue:#315d72;--gold:#dfb84d;--green:#5e8066}
+    *{box-sizing:border-box} html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:Georgia,'Times New Roman',serif;background:#151d25;color:var(--ink)}
+    button{font:inherit} #app{height:100%;position:relative;isolation:isolate;background:#9bb3ba}
+    .scene{position:absolute;inset:0;overflow:hidden}.scene:before{content:"";position:absolute;inset:0;transition:.8s;background:var(--scene);z-index:-2}.scene:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,29,36,.38),transparent 38%,rgba(20,29,36,.12));z-index:-1}
+    .scene.studio{--scene:linear-gradient(150deg,#76919b 0 58%,#526875 58% 100%)}
+    .scene.meeting{--scene:linear-gradient(145deg,#aeb58f 0 62%,#757e64 62% 100%)}
+    .scene.passage{--scene:linear-gradient(135deg,#bdaE98 0 68%,#8e7d69 68% 100%)}
+    .scene.break{--scene:linear-gradient(145deg,#d2b58c 0 60%,#9a8065 60% 100%)}
+    .scene.murcia{--scene:linear-gradient(180deg,#8db1c2 0 58%,#c0a875 58% 100%)}
+    .studio-drawing,.meeting-drawing,.passage-drawing,.break-drawing,.murcia-drawing{position:absolute;inset:0;opacity:.88}
+    .studio-drawing:before{content:"";position:absolute;right:7%;top:12%;width:32%;height:38%;border:14px solid #33434b;background:linear-gradient(145deg,#1f3037 50%,#263940 50%);box-shadow:0 16px 30px #0003}.studio-drawing:after{content:"";position:absolute;right:12%;bottom:18%;width:46%;height:12%;border-radius:50%;background:#3d4e54;box-shadow:-22vw -12vh 0 -4.8vw #31434a}
+    .meeting-drawing:before{content:"";position:absolute;left:7%;bottom:19%;width:86%;height:22%;border-radius:50%;background:#795e42;box-shadow:0 12px 0 #604936}.meeting-drawing:after{content:"";position:absolute;right:8%;top:10%;width:30%;height:42%;background:#eee3cc;border:10px solid #6d6a56}
+    .passage-drawing:before{content:"";position:absolute;left:12%;bottom:0;width:76%;height:82%;border-left:18px solid #5d6d69;border-right:18px solid #5d6d69;background:repeating-linear-gradient(90deg,transparent 0 28%,#726b5d 28.5% 29%)}
+    .break-drawing:before{content:"";position:absolute;left:9%;bottom:20%;width:38%;height:20%;background:#7b5d48;border-radius:8px 8px 0 0;box-shadow:42vw 0 0 #7b5d48}.break-drawing:after{content:"";position:absolute;right:10%;top:13%;width:24%;height:30%;background:#f1dfbc;border:8px solid #9a7454}
+    .murcia-drawing:before{content:"";position:absolute;left:-5%;bottom:23%;width:110%;height:24%;background:repeating-linear-gradient(90deg,#9a8065 0 12%,#b99e76 12% 24%);clip-path:polygon(0 45%,12% 20%,25% 48%,39% 10%,54% 48%,68% 25%,82% 48%,100% 12%,100% 100%,0 100%)}
+    .topbar{position:absolute;z-index:5;left:28px;right:28px;top:22px;display:flex;justify-content:space-between;align-items:center}.brand{display:flex;align-items:center;gap:10px;color:white;text-shadow:0 2px 8px #0007}.brandmark{width:38px;height:38px;border:2px solid white;border-radius:50%;display:grid;place-items:center;font-weight:bold}.brandname{font-size:13px;letter-spacing:.18em;text-transform:uppercase}.brandname strong{display:block;font-size:19px;letter-spacing:.08em}.controls{display:flex;gap:8px}.iconbtn{border:1px solid #fff7;background:#17223499;color:white;width:38px;height:38px;border-radius:50%;cursor:pointer;backdrop-filter:blur(8px)}
+    .character{position:absolute;z-index:2;bottom:-2%;width:min(31vw,390px);height:min(67vh,620px);transition:transform .55s,opacity .55s;filter:drop-shadow(0 12px 10px #0003)}.character.hidden{opacity:0}.character.left{left:4%}.character.right{right:4%}.character.center{left:50%;transform:translateX(-50%)}
+    .portrait{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:82%;height:92%}.head{position:absolute;left:50%;top:5%;transform:translateX(-50%);width:48%;aspect-ratio:.86;background:var(--skin);border-radius:46% 46% 48% 48%;z-index:3;box-shadow:inset 0 -8px 0 #00000008}.hair{position:absolute;left:-7%;top:-12%;width:114%;height:38%;background:var(--hair);border-radius:52% 52% 28% 28%;clip-path:polygon(0 14%,12% 0,22% 20%,34% 2%,48% 18%,63% 0,77% 17%,92% 4%,100% 24%,95% 100%,4% 100%)}.ear{position:absolute;top:43%;width:14%;height:16%;background:var(--skin);border-radius:50%;z-index:-1}.ear.left{left:-9%}.ear.right{right:-9%}.eyes{position:absolute;left:22%;top:44%;width:56%;display:flex;justify-content:space-between}.eye{width:12%;aspect-ratio:1;border-radius:50%;background:#252525;box-shadow:inset 1px 2px 0 #fff}.nose{position:absolute;left:45%;top:55%;width:10%;height:11%;border-left:2px solid #6d5748;border-bottom:2px solid #6d5748;border-radius:0 0 0 4px}.mouth{position:absolute;left:38%;top:72%;width:24%;height:9%;border-bottom:3px solid #71474a;border-radius:50%}.neck{position:absolute;left:37%;top:78%;width:26%;height:18%;background:var(--skin);z-index:1}.body{position:absolute;left:14%;bottom:-4%;width:72%;height:48%;border-radius:42% 42% 6% 6%;background:var(--shirt);z-index:2}.body:before{content:"";position:absolute;left:50%;top:-1%;width:28%;height:24%;transform:translateX(-50%);background:var(--skin);clip-path:polygon(0 0,50% 70%,100% 0)}
+    .dialogue-wrap{position:absolute;z-index:8;left:50%;bottom:28px;transform:translateX(-50%);width:min(900px,calc(100% - 56px));filter:drop-shadow(0 10px 24px #0004)}.dialogue{position:relative;min-height:170px;padding:25px 36px 26px 150px;background:rgba(248,244,232,.97);border:1px solid #fff;border-radius:3px}.dialogue:before{content:"";position:absolute;left:10px;right:10px;top:10px;bottom:10px;border:1px solid #d7cfba;pointer-events:none}.speaker{position:absolute;left:30px;top:-19px;height:38px;padding:9px 18px 7px;background:var(--red);color:white;font-family:Arial,sans-serif;font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase;border-radius:2px}.text{font-size:21px;line-height:1.48;min-height:74px}.choices{display:flex;gap:9px;margin-top:14px;justify-content:flex-end}.choice{min-height:44px;padding:10px 15px;border:1px solid #b9b09c;background:#fff;color:var(--ink);cursor:pointer;font-family:Arial,sans-serif;font-size:13px;font-weight:bold;border-radius:2px;transition:.18s}.choice:hover{background:var(--ink);color:white;transform:translateY(-2px)}.next{position:absolute;right:20px;bottom:15px;width:38px;height:38px;border:0;background:var(--ink);color:white;border-radius:50%;cursor:pointer;font-size:18px}
+    .hud{position:absolute;z-index:6;right:28px;top:72px;width:210px;color:white;text-shadow:0 1px 4px #0008}.statline{display:flex;justify-content:space-between;align-items:center;font-family:Arial,sans-serif;font-size:11px;text-transform:uppercase;letter-spacing:.08em;margin:8px 0}.meter{height:5px;background:#ffffff55;border-radius:8px;overflow:hidden}.meter i{display:block;height:100%;background:var(--gold);transition:.5s}
+    .menu{position:absolute;z-index:20;inset:0;background:radial-gradient(circle at 70% 35%,#6c8790 0 18%,transparent 18%),linear-gradient(145deg,#1d2b36,#0e171e);display:flex;align-items:center;color:white}.menu-inner{margin-left:9%;max-width:580px}.kicker{font-family:Arial,sans-serif;text-transform:uppercase;letter-spacing:.35em;color:#dfb84d;font-size:12px}.menu h1{font-size:clamp(64px,9vw,118px);line-height:.75;margin:28px 0 30px;font-weight:900;letter-spacing:-.06em}.menu h1 span{display:block;color:#d86555;font-style:italic;font-size:.5em;letter-spacing:.02em;margin-left:.7em}.menu p{font-family:Arial,sans-serif;line-height:1.6;color:#dce3e5;max-width:480px}.start{margin-top:24px;border:0;background:#cb4a3d;color:white;padding:16px 24px;font-family:Arial,sans-serif;text-transform:uppercase;letter-spacing:.14em;font-weight:bold;cursor:pointer}.menu-note{position:absolute;right:5%;bottom:5%;font-family:Arial,sans-serif;font-size:11px;letter-spacing:.12em;opacity:.65}
+    .chapter{position:absolute;z-index:7;left:28px;bottom:30px;color:white;text-shadow:0 2px 6px #0008}.chapter small{display:block;font-family:Arial,sans-serif;text-transform:uppercase;letter-spacing:.18em;font-size:10px}.chapter strong{font-size:17px}
+    .fade{animation:fade .45s}@keyframes fade{from{opacity:.2}to{opacity:1}}.hidden-menu{display:none!important}
+    @media(max-width:700px){.topbar{left:14px;right:14px;top:12px}.hud{right:14px;top:58px;width:150px}.brandname{display:none}.character{width:60vw;height:52vh}.character.left{left:-11%}.character.right{right:-10%}.dialogue-wrap{width:calc(100% - 20px);bottom:10px}.dialogue{padding:22px 22px 70px 22px;min-height:190px}.text{font-size:17px}.speaker{left:14px}.choices{position:absolute;left:22px;right:22px;bottom:16px}.choice{flex:1;font-size:11px}.chapter{display:none}.menu-inner{margin:0 24px}.menu h1{font-size:72px}.menu-note{display:none}}
+  </style>
+</head>
+<body>
+<div id="app">
+  <div class="menu" id="menu"><div class="menu-inner"><div class="kicker">ASSIDO Radio · Murcia</div><h1>EN EL<span>AIRE</span></h1><p>Una semana. Un equipo. Un programa que todavía no existe. Forma parte de la radio y decide con ellos cómo ponerlo en marcha.</p><button class="start" id="start">Entrar al estudio</button></div><div class="menu-note">VISUAL NOVEL INTERACTIVA · 18+</div></div>
+  <div class="scene studio" id="scene"><div id="drawing" class="studio-drawing"></div>
+    <div class="topbar"><div class="brand"><div class="brandmark">A</div><div class="brandname"><strong>ASSIDO</strong>radio semanal</div></div><div class="controls"><button class="iconbtn" id="sound" title="Sonido">♪</button><button class="iconbtn" id="restart" title="Reiniciar">↻</button></div></div>
+    <div class="hud"><div class="statline"><span>Complicidad</span><b id="trustVal">50</b></div><div class="meter"><i id="trust" style="width:50%"></i></div><div class="statline"><span>Programa</span><b id="showVal">35</b></div><div class="meter"><i id="show" style="width:35%;background:#77a58a"></i></div></div>
+    <div id="char" class="character right"><div class="portrait"><div class="neck"></div><div class="body"></div><div class="head"><div class="hair"></div><div class="ear left"></div><div class="ear right"></div><div class="eyes"><i class="eye"></i><i class="eye"></i></div><div class="nose"></div><div class="mouth"></div></div></div></div>
+    <div class="chapter" id="chapter"><small>Lunes · 16:30</small><strong>Reunión de equipo</strong></div>
+    <div class="dialogue-wrap"><div class="dialogue"><div class="speaker" id="speaker">NORA</div><div class="text" id="text"></div><div class="choices" id="choices"></div><button class="next" id="next" hidden>↓</button></div></div>
+  </div>
+</div>
+<script>
+const $=s=>document.querySelector(s), scene=$('#scene'), char=$('#char'), text=$('#text'), speaker=$('#speaker'), choices=$('#choices'), next=$('#next');
+let trust=50, show=35, i=0, audio=true;
+const cast={
+  Nora:{skin:'#d4a17f',hair:'#3a2824',shirt:'#b84d43',side:'right'},
+  Leo:{skin:'#ba8263',hair:'#1c1c1e',shirt:'#416779',side:'left'},
+  Maya:{skin:'#b66f4e',hair:'#231917',shirt:'#dfb84d',side:'right'},
+  Santi:{skin:'#e2b391',hair:'#6d4b32',shirt:'#697d5c',side:'left'},
+  Inés:{skin:'#c68d70',hair:'#a6653e',shirt:'#6b5d82',side:'right'},
+  Dani:{skin:'#8f624d',hair:'#171719',shirt:'#b86350',side:'left'},
+  Tú:{skin:'#d0a17e',hair:'#50423a',shirt:'#315d72',side:'center'}
+};
+const story=[
+ {scene:'meeting',chapter:['Lunes · 16:30','Reunión de equipo'],name:'Nora',pos:'right',line:'Vale, tenemos una hora. ¿Qué hacemos con el programa de esta semana? Yo quiero entrevistas de verdad, no otro monólogo sobre el tiempo.',
+  choices:[['Proponer una entrevista callejera','branch',1],['Dejar que Nora lance la idea','branch',2],['Pedir primero temas a todo el equipo','branch',3]]},
+ {scene:'meeting',chapter:['Lunes · 16:32','Reunión de equipo'],name:'Leo',pos:'left',line:'Entrevistar a gente en la calle suena bien. Pero nadie se decide a hablar conmigo por el teléfono. ¿Hago yo las llamadas de la biblioteca?',
+  choices:[['Decir que sí y darte 20 minutos','change',5,8,6],['Pedirle que prepare tres preguntas','change',4,6,4],['Sugiere que Maya haga las llamadas','change',3,-2,4]]},
+ {scene:'meeting',chapter:['Lunes · 16:33','Reunión de equipo'],name:'Nora',pos:'right',line:'Yo puedo entrevistar al encargado del comedor, si no se enrolla. Es mi prima, para que lo sepas.',
+  choices:[['Aceptar, pero acordar límites','change',7,7,2],['Evitar el trato familiar','change',-3,3,5],['Dejarlo para cuando tenga guion','change',4,-4,5]]},
+ {scene:'meeting',chapter:['Lunes · 16:31','Reunión de equipo'],name:'Maya',pos:'right',line:'Hay una exposición en el centro. ¿Y si nos acercamos a verla y hacemos un pequeño especial? Además, tengo notas de historia del arte.',
+  choices:[['Dar la idea como proyecto principal','change',6,10,1],['Usarla solo como segunda sección','change',4,4,2],['Votar entre todas las propuestas','change',8,5,0]]},
+ {scene:'meeting',chapter:['Lunes · 16:35','Reunión de equipo'],name:'Leo',pos:'left',line:'No voy a improvisar una entrevista larga. Necesito las preguntas escritas, como siempre. Si nadie me ayuda, solo haré las llamadas.',
+  choices:[['Compartir la estructura contigo','change',8,7,2],['Dejarle trabajar a su ritmo','change',5,-3,3],['Recordarle que el guion lo controla el equipo','change',-6,-4,0]]},
+ {scene:'passage',chapter:['Martes · 17:10','Pasillos de ASSIDO'],name:'Santi',pos:'left',line:'El micrófono nuevo se ha quedado sin batería. Y nadie sabe dónde está el cargador. ¿Lo buscamos o grabamos con el portátil?',
+  choices:[['Buscar juntos en diez minutos','change',7,7,2],['Usar el portátil sin perder tiempo','change',3,5,1],['Llamar a mantenimiento','change',5,2,3]]},
+ {scene:'break',chapter:['Miércoles · 12:20','Zona de descanso'],name:'Inés',pos:'right',line:'Ayer Nora dijo delante de Dani que su sección era un desastre. Ahora Dani no habla con ella. Esto no va de hacer buen ruido, ¿verdad?',
+  choices:[['Hablar primero con Nora','change',5,4,1],['Reunir a Nora y Dani','change',9,2,3],['Decir que lo arreglarán ellas','change',-5,-2,0]]},
+ {scene:'studio',chapter:['Miércoles · 18:05','Prueba de sonido'],name:'Dani',pos:'left',line:'Nora, baja el tono. Leo, otra vez. ¿Podemos repetir sin que parezca que está pasando la factura a alguien?',
+  choices:[['Escuchar a Dani y reajustar','change',8,8,2],['Decidir tú la corrección','change',-4,6,1],['Aprobar la primera toma','change',2,-5,0]]},
+ {scene:'murcia',chapter:['Jueves · 17:40','Exterior'],name:'Maya',pos:'right',line:'Ya estamos aquí. Esta calle es ruidosa, pero el equipo suena mejor que ayer. ¿Empezamos con una entrevista corta o dejamos una idea para la semana siguiente?',
+  choices:[['Empezar ahora, con una pregunta','change',7,10,2],['Guardarla para otro momento','change',2,4,3],['Preguntar a los transeúntes por turnos','change',9,8,1]]},
+ {scene:'studio',chapter:['Jueves · 20:15','Última prueba'],name:'Nora',pos:'right',line:'Ya está. La mesa está grabando. Si metemos la pata, la metemos juntos. ¿Estáis listos?','choices':[['Dar la salida: “En el aire”','ending',0,0,0],['Respirar y contar hasta tres','ending',0,0,0]]}
+];
+function paint(n){const c=cast[n]||cast.Tú;char.style.setProperty('--skin',c.skin);char.style.setProperty('--hair',c.hair);char.style.setProperty('--shirt',c.shirt);char.className='character '+(c.side==='center'?'center':c.side);}
+function render(n=i){i=n;const s=story[i]; scene.className='scene '+s.scene; $('#drawing').className=s.scene+'-drawing'; $('#chapter').innerHTML='<small>'+s.chapter[0]+'</small><strong>'+s.chapter[1]+'</strong>'; speaker.textContent=s.name; paint(s.name); text.textContent=''; choices.innerHTML=''; scene.classList.remove('fade');void scene.offsetWidth;scene.classList.add('fade');
+ let k=0;const msg=s.line;next.hidden=true;function type(){text.textContent=msg.slice(0,k);k++;if(k<=msg.length)setTimeout(type,12)}type();setTimeout(()=>showChoices(s),Math.min(450,msg.length*12));}
+function showChoices(s){choices.innerHTML='';s.choices.forEach(c=>{const b=document.createElement('button');b.className='choice';b.textContent=c[0];b.onclick=()=>{if(c[1]==='branch')render(c[2]);else if(c[1]==='change'){trust+=c[2];show+=c[3];trust=Math.max(0,Math.min(100,trust));show=Math.max(0,Math.min(100,show));update();render(c[4]);}else ending();};choices.appendChild(b)})}
+function update(){ $('#trust').style.width=trust+'%';$('#show').style.width=show+'%';$('#trustVal').textContent=trust;$('#showVal').textContent=show}
+function ending(){const good=trust>=58&&show>=55;const title=good?'El programa salió adelante':'El programa encontró su propio camino';const line=good?'Hubo errores, risas y una discusión o dos. Pero a las nueve de la noche, ASSIDO estaba en antena y nadie tuvo que pedir permiso para ocupar su lugar.':'No fue perfecta la emisión. Hubo silencios, correcciones y más de una discusión. La semana que viene volveremos: hay mucho que contar y el equipo quiere hacerlo a su manera.';speaker.textContent='CIERRE';paint('Tú');scene.className='scene studio';$('#drawing').className='studio-drawing';$('#chapter').innerHTML='<small>Jueves · 20:22</small><strong>Fin del primer capítulo</strong>';text.textContent=line;choices.innerHTML='<button class="choice" onclick="restart()">Repetir la semana</button><button class="choice" onclick="location.reload()">Volver al inicio</button>';speaker.style.background='#315d72';}
+function restart(){trust=50;show=35;update();speaker.style.background='';render(0)}
+$('#start').onclick=()=>{$('#menu').classList.add('hidden-menu');render(0)};$('#restart').onclick=restart;$('#sound').onclick=()=>{audio=!audio;$('#sound').textContent=audio?'♪':'×'};
+update();
+</script>
+</body>
+</html>
