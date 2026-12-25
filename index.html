@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#101619" />
+  <meta name="description" content="Una novela visual interactiva ambientada en Murcia. Cada elección abre una puerta y cierra otra." />
+  <title>María: The Choices We Make</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="wordmark" href="#" data-action="home"><span class="mark">M</span><span>ENTRE <b>SESIONES</b></span></a>
+    <div class="top-actions"><span class="save-status" id="save-status">● Progreso guardado</span><button class="icon-btn" id="sound-toggle" aria-label="Activar sonido" title="Sonido ambiental">♫</button><button class="icon-btn" data-action="settings" aria-label="Configuración">⚙</button></div>
+  </header>
+  <main id="app" aria-live="polite"></main>
+  <div id="modal-root"></div>
+  <script src="app.js"></script>
+</body>
+</html>
